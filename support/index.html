@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050913">
+  <meta name="description" content="Crypto donation page for A.avalli. Support independent software, AI-powered applications, and developer tools with native coins.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Support A.avalli</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050913;
+      --bg-soft: #08101e;
+      --panel: #0c1628;
+      --panel-top: #111d33;
+      --panel-deep: #08101d;
+      --border: rgba(161, 184, 222, 0.15);
+      --border-strong: rgba(161, 184, 222, 0.28);
+      --text: #f5f8fd;
+      --text-soft: #cbd7e9;
+      --muted: #a3b3cb;
+      --subtle: #7f91ad;
+      --mint: #8cecc4;
+      --mint-strong: #63dfae;
+      --mint-ink: #06150f;
+      --warning: #f5c86e;
+      --warning-ink: #fff0cf;
+      --warning-border: rgba(245, 200, 110, 0.25);
+      --radius-card: 22px;
+      --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 68% 42% at 12% -8%, rgba(56, 111, 214, 0.28), transparent 64%),
+        radial-gradient(ellipse 48% 34% at 92% 2%, rgba(51, 191, 153, 0.14), transparent 64%),
+        linear-gradient(180deg, #070d1a 0%, #060b16 42%, #050913 100%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, #000 16%, transparent 76%);
+      mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, #000 16%, transparent 76%);
+    }
+
+    ::selection {
+      background: rgba(140, 236, 196, 0.3);
+      color: #ffffff;
+    }
+
+    button, code { font: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--mint);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--mint);
+      color: var(--mint-ink);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-180%);
+      transition: transform 160ms ease;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .shell {
+      width: min(1160px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 9, 19, 0.76);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.005em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #b6e9ff 0%, #7cf0c8 100%);
+      color: #06131b;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 8px 22px rgba(92, 224, 184, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .direct-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .direct-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(140, 236, 196, 0.12);
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(161, 184, 222, 0.45);
+      color: #ffffff;
+    }
+
+    .back-arrow {
+      font-size: 0.95em;
+      line-height: 1;
+    }
+
+    .hero {
+      padding: 76px 0 40px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 840px;
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      color: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.65;
+    }
+
+    h1 {
+      margin: 16px 0 0;
+      font-size: clamp(2.65rem, 6.8vw, 4.8rem);
+      font-weight: 780;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      background: linear-gradient(180deg, #ffffff 18%, #c5d4eb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      max-width: 670px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.19rem);
+      line-height: 1.62;
+      text-wrap: balance;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-facts li {
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .safety-note {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 16px;
+      margin: 4px 0 54px;
+      padding: 22px 24px;
+      border: 1px solid var(--warning-border);
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(245, 200, 110, 0.105), rgba(245, 200, 110, 0.032) 60%),
+        rgba(9, 14, 25, 0.62);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .safety-icon {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(245, 200, 110, 0.22);
+      border-radius: 11px;
+      background: rgba(245, 200, 110, 0.1);
+      color: var(--warning);
+    }
+
+    .safety-icon svg { width: 20px; height: 20px; }
+
+    .safety-copy h2 {
+      margin: 1px 0 6px;
+      color: var(--warning-ink);
+      font-size: 0.99rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .safety-copy p {
+      margin: 0;
+      color: #d4c7ad;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .safety-copy p + p { margin-top: 7px; }
+
+    .safety-assurance {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(245, 200, 110, 0.14);
+      color: var(--muted) !important;
+    }
+
+    .safety-assurance svg {
+      flex: none;
+      width: 15px;
+      height: 15px;
+      margin-top: 4px;
+      color: var(--warning);
+    }
+
+    .wallets-section { padding-bottom: 20px; }
+    .wallets-section:focus { outline: none; }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      margin: 8px 0 0;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 730;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .section-heading > p {
+      max-width: 430px;
+      margin: 0 0 2px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.58;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .coin-card {
+      --coin-accent: #8cecc4;
+      --coin-glow: rgba(140, 236, 196, 0.14);
+      position: relative;
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background:
+        linear-gradient(180deg, rgba(17, 29, 51, 0.92) 0%, rgba(9, 16, 30, 0.95) 100%);
+      box-shadow: var(--shadow-card);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .coin-card:nth-child(4),
+    .coin-card:nth-child(5) { grid-column: span 3; }
+
+    .coin-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 4%, var(--coin-accent) 50%, transparent 96%);
+      opacity: 0.7;
+    }
+
+    .coin-card::after {
+      content: "";
+      position: absolute;
+      top: -110px;
+      right: -75px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: var(--coin-accent);
+      filter: blur(70px);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .coin-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .card--btc { --coin-accent: #f7931a; --coin-glow: rgba(247, 147, 26, 0.18); }
+    .card--eth { --coin-accent: #7b9cff; --coin-glow: rgba(123, 156, 255, 0.2); }
+    .card--bnb { --coin-accent: #f3ba2f; --coin-glow: rgba(243, 186, 47, 0.18); }
+    .card--trx { --coin-accent: #ff4b68; --coin-glow: rgba(255, 75, 104, 0.18); }
+    .card--sol { --coin-accent: #9b7bff; --coin-glow: rgba(155, 123, 255, 0.22); }
+
+    .coin-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .coin-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 9px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .coin-icon--btc { background: #f7931a; color: #211300; }
+    .coin-icon--eth { background: #627eea; color: #ffffff; }
+    .coin-icon--bnb { background: #f3ba2f; color: #221700; }
+    .coin-icon--trx { background: #ef0027; color: #ffffff; }
+    .coin-icon--sol { background: linear-gradient(145deg, #1e123d, #2a1750); color: #ffffff; }
+
+    .coin-name { min-width: 0; }
+
+    .coin-name h3 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .ticker {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-soft);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.055em;
+      line-height: 1.45;
+    }
+
+    .asset-tag {
+      display: block;
+      margin-top: 2px;
+      color: var(--subtle);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .network-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 15px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.028);
+    }
+
+    .network-label,
+    .field-label {
+      color: var(--subtle);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.085em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .network-value {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-soft);
+      font-size: 0.82rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
+    .network-dot {
+      flex: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coin-accent);
+      box-shadow: 0 0 0 3px var(--coin-glow);
+    }
+
+    .qr-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin: 18px 0 17px;
+    }
+
+    .qr-wrap::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 170px;
+      height: 170px;
+      border-radius: 24px;
+      background: var(--coin-accent);
+      filter: blur(48px);
+      opacity: 0.16;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .qr-frame {
+      position: relative;
+      width: 166px;
+      max-width: 100%;
+      aspect-ratio: 1;
+      padding: 9px;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 16px 34px rgba(0, 0, 0, 0.3);
+    }
+
+    .qr-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .address-field { position: relative; z-index: 1; }
+
+    .address {
+      display: block;
+      margin-top: 7px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(3, 8, 17, 0.72);
+      color: #dce7f8;
+      font-family: var(--font-mono);
+      font-size: 0.755rem;
+      font-weight: 500;
+      letter-spacing: 0.006em;
+      line-height: 1.62;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      -webkit-user-select: all;
+      user-select: all;
+    }
+
+    .copy-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 43px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #a4f4d3 0%, #7be3b9 100%);
+      color: var(--mint-ink);
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.005em;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 20px rgba(80, 211, 169, 0.15);
+      transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease, color 160ms ease;
+    }
+
+    .copy-btn:hover {
+      background: linear-gradient(180deg, #c0f9e1 0%, #88eac5 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px rgba(80, 211, 169, 0.22);
+    }
+
+    .copy-btn:active { transform: translateY(1px); }
+
+    .copy-btn.is-copied {
+      border-color: rgba(140, 236, 196, 0.7);
+      background: #0c2a21;
+      color: #b9f8de;
+      box-shadow: inset 0 0 0 1px rgba(140, 236, 196, 0.18), 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .copy-btn.copy-failed {
+      border-color: rgba(255, 132, 132, 0.6);
+      background: #321417;
+      color: #ffd0d0;
+    }
+
+    .copy-btn .icon {
+      flex: none;
+      width: 17px;
+      height: 17px;
+    }
+
+    .copy-btn .icon-check { display: none; }
+    .copy-btn.is-copied .icon-copy { display: none; }
+    .copy-btn.is-copied .icon-check { display: block; }
+
+    .page-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 26px 0 0;
+      color: var(--subtle);
+      font-size: 0.77rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .page-note svg {
+      flex: none;
+      width: 15px;
+      height: 15px;
+      color: var(--mint);
+    }
+
+    .site-footer {
+      margin-top: 58px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 7, 14, 0.42);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 26px 0 30px;
+      color: var(--subtle);
+      font-size: 0.75rem;
+      line-height: 1.55;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .footer-left .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      box-shadow: none;
+    }
+
+    .footer-copy {
+      max-width: 590px;
+      margin: 0;
+      text-align: right;
+    }
+
+    @media (max-width: 1000px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .coin-card,
+      .coin-card:nth-child(4),
+      .coin-card:nth-child(5) { grid-column: span 1; }
+      .coin-card:nth-child(5) { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 780px) {
+      .hero { padding-top: 56px; }
+      .section-heading { display: block; }
+      .section-heading > p { max-width: 600px; margin-top: 10px; }
+      .footer-inner { display: block; }
+      .footer-copy { margin-top: 10px; text-align: left; }
+    }
+
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 36px, 1160px); }
+      .topbar-inner { min-height: 64px; }
+      .hero { padding: 48px 0 32px; }
+      .subtitle { margin-top: 18px; }
+      .hero-facts { margin-top: 22px; }
+      .safety-note {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 40px;
+        padding: 18px;
+      }
+      .cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .coin-card,
+      .coin-card:nth-child(4),
+      .coin-card:nth-child(5),
+      .coin-card:nth-child(5) { grid-column: auto; }
+      .coin-card { padding: 20px; }
+      .qr-frame { width: 162px; }
+      .site-footer { margin-top: 44px; }
+    }
+
+    @media (max-width: 560px) {
+      .direct-pill { display: none; }
+      .back-link { padding: 6px 11px; font-size: 0.74rem; gap: 6px; }
+    }
+
+    @media (max-width: 380px) {
+      .direct-pill { padding: 6px 9px; font-size: 0.7rem; }
+      .back-link { padding: 6px 9px; font-size: 0.72rem; }
+      .brand { gap: 8px; font-size: 0.9rem; }
+      .brand-mark { width: 31px; height: 31px; }
+      .coin-card { padding: 17px; }
+      .address { font-size: 0.72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#wallets">Skip to wallet addresses</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <span class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>A.avalli</span>
+      </span>
+      <nav class="topbar-nav" aria-label="Portfolio navigation">
+        <a class="back-link" href="../"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back to portfolio</span></a>
+        <span class="direct-pill">Direct wallet support</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="shell hero-inner">
+        <p class="eyebrow">Crypto donations</p>
+        <h1 id="page-title">Support A.avalli</h1>
+        <p class="subtitle">Your support helps me build independent software, AI-powered applications, and developer tools.</p>
+        <ul class="hero-facts" aria-label="Support options">
+          <li>5 native coins</li>
+          <li>5 matching networks</li>
+          <li>Direct to wallet</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="shell">
+      <aside class="safety-note" aria-labelledby="safety-title">
+        <div class="safety-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M10.3 4.2 2.7 17.4A2 2 0 0 0 4.4 20.4h15.2a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v4.5M12 16.8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="safety-copy">
+          <h2 id="safety-title">Send only the matching coin on the matching network</h2>
+          <p>Choose the network shown on the card for the coin you intend to send. Sending a different asset or using the wrong network can permanently lose your funds.</p>
+          <p>Ethereum and BNB share one address. Only native ETH on Ethereum Mainnet and native BNB on BNB Smart Chain (BEP20) are supported at that address.</p>
+          <p class="safety-assurance">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.2c0 4.3 2.8 7.6 7 9.8 4.2-2.2 7-5.5 7-9.8V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>This page never asks for a private key or seed phrase and never initiates a transaction.</span>
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="wallets-section" id="wallets" tabindex="-1" aria-labelledby="wallets-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Wallet addresses</p>
+            <h2 id="wallets-title">Choose a coin and network</h2>
+          </div>
+          <p>Scan a QR code with a compatible wallet or copy the address. Verify both the coin and the network before sending.</p>
+        </div>
+
+        <div class="cards">
+
+          <article class="coin-card card--btc" id="card-btc" aria-labelledby="title-btc">
+            <div class="coin-head">
+              <span class="coin-icon coin-icon--btc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9.8 5.3h4.3c1.9 0 3.2.9 3.2 2.4 0 1-.5 1.8-1.4 2.1 1.2.4 1.9 1.2 1.9 2.5 0 1.9-1.4 2.9-3.6 2.9H9.8V5.3Zm2.7 2.1v2.2h1.4c.7 0 1.1-.4 1.1-1.1 0-.7-.4-1.1-1.1-1.1h-1.4Zm0 4.1v2.4h1.8c.8 0 1.3-.4 1.3-1.2s-.5-1.2-1.3-1.2h-1.8Z" fill="currentColor"/><path d="M11.1 3.2v2.1M13.6 3.2v2.1M11.1 15.2v2.1M13.6 15.2v2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <div class="coin-name">
+                <h3 id="title-btc">Bitcoin <span class="ticker">BTC</span></h3>
+                <span class="asset-tag">Native coin</span>
+              </div>
+            </div>
+
+            <div class="network-row">
+              <span class="network-label">Network</span>
+              <span class="network-value"><span class="network-dot" aria-hidden="true"></span>Bitcoin</span>
+            </div>
+
+            <div class="qr-wrap">
+              <div class="qr-frame" role="img" aria-label="QR code for the Bitcoin (BTC) address on Bitcoin">
+                <svg class="qr-svg" aria-hidden="true" focusable="false" width="320" height="320" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h37v37H0z"/><path stroke="#06101F" d="M4 4.5h7m1 0h2m4 0h1m4 0h1m2 0h7M4 5.5h1m5 0h1m1 0h2m1 0h2m3 0h1m5 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m2 0h3m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h5m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m1 0h2m3 0h4m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h2m5 0h3M4 12.5h1m1 0h2m1 0h3m1 0h2m1 0h1m4 0h4m1 0h1m2 0h1m1 0h2M4 13.5h3m2 0h1m1 0h2m5 0h1m3 0h3m1 0h3m3 0h1M4 14.5h1m1 0h1m1 0h7m2 0h1m4 0h1m1 0h2m1 0h1m1 0h3M4 15.5h2m3 0h1m1 0h3m1 0h3m1 0h2m1 0h1m4 0h1m3 0h2M4 16.5h1m1 0h2m1 0h4m1 0h1m1 0h2m1 0h3m1 0h1m3 0h1m2 0h2M6 17.5h3m2 0h1m1 0h1m2 0h1m2 0h1m1 0h3m2 0h1m2 0h4M4 18.5h4m2 0h1m2 0h3m2 0h1m1 0h4m1 0h2m1 0h3m1 0h1M6 19.5h4m1 0h1m2 0h1m4 0h2m1 0h1m2 0h1m3 0h1m2 0h1M5 20.5h1m2 0h5m2 0h3m4 0h2m4 0h1M5 21.5h5m1 0h3m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m2 0h1M4 22.5h1m1 0h1m3 0h4m1 0h2m1 0h5m2 0h3M9 23.5h1m2 0h4m4 0h3m1 0h1m4 0h2m1 0h1M5 24.5h1m1 0h2m1 0h2m2 0h2m2 0h5m1 0h7m1 0h1M12 25.5h1m2 0h2m1 0h1m1 0h1m2 0h2m3 0h1m1 0h3M4 26.5h7m1 0h1m1 0h1m7 0h3m1 0h1m1 0h2m1 0h1M4 27.5h1m5 0h1m1 0h1m2 0h3m1 0h2m1 0h3m3 0h2M4 28.5h1m1 0h3m1 0h1m2 0h2m1 0h1m3 0h2m2 0h9M4 29.5h1m1 0h3m1 0h1m1 0h3m3 0h4m3 0h1m2 0h1m3 0h1M4 30.5h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h1m2 0h2m7 0h1M4 31.5h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h4m2 0h1m1 0h1M4 32.5h7m1 0h3m3 0h2m2 0h3m3 0h1m2 0h1"/></svg>
+              </div>
+            </div>
+
+            <div class="address-field" role="group" aria-labelledby="address-label-btc">
+              <span class="field-label" id="address-label-btc">Wallet address</span>
+              <code class="address" id="address-btc" tabindex="0">bc1qflk9n7ztvd8hz88jve37gvkwanzmd20g5366mt</code>
+            </div>
+
+            <button class="copy-btn" type="button" data-copy="bc1qflk9n7ztvd8hz88jve37gvkwanzmd20g5366mt" data-coin="Bitcoin (BTC)" aria-label="Copy Address: Bitcoin (BTC)">
+              <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M15 9V6.9A1.9 1.9 0 0 0 13.1 5H6.9A1.9 1.9 0 0 0 5 6.9v6.2A1.9 1.9 0 0 0 6.9 15H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="copy-label">Copy Address</span>
+            </button>
+          </article>
+
+          <article class="coin-card card--eth" id="card-eth" aria-labelledby="title-eth">
+            <div class="coin-head">
+              <span class="coin-icon coin-icon--eth" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 2.7 6 12l6 3.5 6-3.5-6-9.3Z" fill="currentColor" fill-opacity=".96"/><path d="m12 16.8-6-3.4 6 8 6-8-6 3.4Z" fill="currentColor" fill-opacity=".68"/></svg></span>
+              <div class="coin-name">
+                <h3 id="title-eth">Ethereum <span class="ticker">ETH</span></h3>
+                <span class="asset-tag">Native coin</span>
+              </div>
+            </div>
+
+            <div class="network-row">
+              <span class="network-label">Network</span>
+              <span class="network-value"><span class="network-dot" aria-hidden="true"></span>Ethereum Mainnet</span>
+            </div>
+
+            <div class="qr-wrap">
+              <div class="qr-frame" role="img" aria-label="QR code for the Ethereum (ETH) address on Ethereum Mainnet">
+                <svg class="qr-svg" aria-hidden="true" focusable="false" width="320" height="320" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h37v37H0z"/><path stroke="#06101F" d="M4 4.5h7m6 0h3m4 0h1m1 0h7M4 5.5h1m5 0h1m4 0h1m4 0h1m1 0h2m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m2 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h4m1 0h3m6 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m6 0h4M4 12.5h1m1 0h5m3 0h1m1 0h1m7 0h1m1 0h5M5 13.5h1m1 0h1m3 0h3m5 0h1m1 0h1m3 0h1m4 0h1m1 0h1M7 14.5h1m2 0h3m6 0h2m1 0h2m2 0h1m4 0h1M6 15.5h2m5 0h3m3 0h1m1 0h1m5 0h2M4 16.5h4m2 0h1m1 0h3m4 0h2m1 0h1m1 0h2m1 0h4M4 17.5h1m6 0h5m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m3 0h1M6 18.5h1m1 0h1m1 0h4m3 0h4m6 0h1m2 0h2M4 19.5h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m4 0h3m2 0h1m1 0h1M6 20.5h2m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2M4 21.5h1m1 0h1m2 0h1m1 0h3m2 0h1m2 0h1m1 0h1m2 0h1m3 0h2m2 0h1M4 22.5h1m1 0h2m1 0h2m1 0h5m2 0h1m2 0h1m2 0h2m1 0h1M4 23.5h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1M4 24.5h1m1 0h1m1 0h1m1 0h3m1 0h2m7 0h7m1 0h1M12 25.5h1m2 0h5m1 0h1m2 0h1m3 0h1m3 0h1M4 26.5h7m3 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1M4 27.5h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h2m3 0h1m2 0h2M4 28.5h1m1 0h3m1 0h1m1 0h5m1 0h1m5 0h7M4 29.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h5m1 0h2m1 0h1m2 0h1M4 30.5h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m5 0h1m3 0h1m1 0h1M4 31.5h1m5 0h1m2 0h1m1 0h1m4 0h2m1 0h1m2 0h1m1 0h1m2 0h1M4 32.5h7m1 0h1m1 0h1m2 0h1m4 0h3m3 0h1m1 0h1"/></svg>
+              </div>
+            </div>
+
+            <div class="address-field" role="group" aria-labelledby="address-label-eth">
+              <span class="field-label" id="address-label-eth">Wallet address</span>
+              <code class="address" id="address-eth" tabindex="0">0x582D288528181419f7E10BA3A3f5ee6928dD1Fc8</code>
+            </div>
+
+            <button class="copy-btn" type="button" data-copy="0x582D288528181419f7E10BA3A3f5ee6928dD1Fc8" data-coin="Ethereum (ETH)" aria-label="Copy Address: Ethereum (ETH)">
+              <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M15 9V6.9A1.9 1.9 0 0 0 13.1 5H6.9A1.9 1.9 0 0 0 5 6.9v6.2A1.9 1.9 0 0 0 6.9 15H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="copy-label">Copy Address</span>
+            </button>
+          </article>
+
+          <article class="coin-card card--bnb" id="card-bnb" aria-labelledby="title-bnb">
+            <div class="coin-head">
+              <span class="coin-icon coin-icon--bnb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m12 2.8 3.2 3.2L12 9.2 8.8 6 12 2.8ZM5.9 8.9 9.1 12l-3.2 3.1L2.8 12l3.1-3.1Zm12.2 0L21.2 12l-3.1 3.1L15 12l3.1-3.1ZM12 14.8l3.2 3.2L12 21.2 8.8 18l3.2-3.2Zm0-4.3L14.7 13 12 15.7 9.3 13 12 10.5Z" fill="currentColor"/></svg></span>
+              <div class="coin-name">
+                <h3 id="title-bnb">BNB <span class="ticker">BNB</span></h3>
+                <span class="asset-tag">Native coin</span>
+              </div>
+            </div>
+
+            <div class="network-row">
+              <span class="network-label">Network</span>
+              <span class="network-value"><span class="network-dot" aria-hidden="true"></span>BNB Smart Chain (BEP20)</span>
+            </div>
+
+            <div class="qr-wrap">
+              <div class="qr-frame" role="img" aria-label="QR code for the BNB (BNB) address on BNB Smart Chain (BEP20)">
+                <svg class="qr-svg" aria-hidden="true" focusable="false" width="320" height="320" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h37v37H0z"/><path stroke="#06101F" d="M4 4.5h7m6 0h3m4 0h1m1 0h7M4 5.5h1m5 0h1m4 0h1m4 0h1m1 0h2m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m2 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h4m1 0h3m6 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m6 0h4M4 12.5h1m1 0h5m3 0h1m1 0h1m7 0h1m1 0h5M5 13.5h1m1 0h1m3 0h3m5 0h1m1 0h1m3 0h1m4 0h1m1 0h1M7 14.5h1m2 0h3m6 0h2m1 0h2m2 0h1m4 0h1M6 15.5h2m5 0h3m3 0h1m1 0h1m5 0h2M4 16.5h4m2 0h1m1 0h3m4 0h2m1 0h1m1 0h2m1 0h4M4 17.5h1m6 0h5m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m3 0h1M6 18.5h1m1 0h1m1 0h4m3 0h4m6 0h1m2 0h2M4 19.5h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m4 0h3m2 0h1m1 0h1M6 20.5h2m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2M4 21.5h1m1 0h1m2 0h1m1 0h3m2 0h1m2 0h1m1 0h1m2 0h1m3 0h2m2 0h1M4 22.5h1m1 0h2m1 0h2m1 0h5m2 0h1m2 0h1m2 0h2m1 0h1M4 23.5h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1M4 24.5h1m1 0h1m1 0h1m1 0h3m1 0h2m7 0h7m1 0h1M12 25.5h1m2 0h5m1 0h1m2 0h1m3 0h1m3 0h1M4 26.5h7m3 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1M4 27.5h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h2m3 0h1m2 0h2M4 28.5h1m1 0h3m1 0h1m1 0h5m1 0h1m5 0h7M4 29.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h5m1 0h2m1 0h1m2 0h1M4 30.5h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m5 0h1m3 0h1m1 0h1M4 31.5h1m5 0h1m2 0h1m1 0h1m4 0h2m1 0h1m2 0h1m1 0h1m2 0h1M4 32.5h7m1 0h1m1 0h1m2 0h1m4 0h3m3 0h1m1 0h1"/></svg>
+              </div>
+            </div>
+
+            <div class="address-field" role="group" aria-labelledby="address-label-bnb">
+              <span class="field-label" id="address-label-bnb">Wallet address</span>
+              <code class="address" id="address-bnb" tabindex="0">0x582D288528181419f7E10BA3A3f5ee6928dD1Fc8</code>
+            </div>
+
+            <button class="copy-btn" type="button" data-copy="0x582D288528181419f7E10BA3A3f5ee6928dD1Fc8" data-coin="BNB (BNB)" aria-label="Copy Address: BNB (BNB)">
+              <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M15 9V6.9A1.9 1.9 0 0 0 13.1 5H6.9A1.9 1.9 0 0 0 5 6.9v6.2A1.9 1.9 0 0 0 6.9 15H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="copy-label">Copy Address</span>
+            </button>
+          </article>
+
+          <article class="coin-card card--trx" id="card-trx" aria-labelledby="title-trx">
+            <div class="coin-head">
+              <span class="coin-icon coin-icon--trx" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4.2 5.4 19.6 7.8l-3.3 12-4.2-6.7-7.9-7.7Zm2 1.5 5.1 5 6.6-3.5-11.7-1.5Zm11.2 2.1-5.9 3.2 2.7 5.7 3.2-8.9ZM8.1 8.4l3.8 5.4-.4-2.2-3.4-3.2Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="coin-name">
+                <h3 id="title-trx">TRON <span class="ticker">TRX</span></h3>
+                <span class="asset-tag">Native coin</span>
+              </div>
+            </div>
+
+            <div class="network-row">
+              <span class="network-label">Network</span>
+              <span class="network-value"><span class="network-dot" aria-hidden="true"></span>TRON</span>
+            </div>
+
+            <div class="qr-wrap">
+              <div class="qr-frame" role="img" aria-label="QR code for the TRON (TRX) address on TRON">
+                <svg class="qr-svg" aria-hidden="true" focusable="false" width="320" height="320" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h37v37H0z"/><path stroke="#06101F" d="M4 4.5h7m2 0h2m4 0h5m2 0h7M4 5.5h1m5 0h1m1 0h1m1 0h2m1 0h2m1 0h2m2 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m3 0h3m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h4m2 0h1m6 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h1m1 0h1m1 0h3m2 0h1M4 12.5h1m5 0h1m1 0h1m2 0h1m5 0h6m2 0h3M6 13.5h4m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m2 0h3m1 0h3M4 14.5h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m2 0h1m1 0h1m4 0h2M6 15.5h1m1 0h2m1 0h4m1 0h2m1 0h1m5 0h1m1 0h1m1 0h1m1 0h1M5 16.5h2m3 0h2m1 0h5m2 0h2m1 0h2m1 0h2m2 0h3M8 17.5h1m5 0h2m4 0h1m2 0h2m2 0h2m3 0h1M4 18.5h2m1 0h1m1 0h3m3 0h1m3 0h4m2 0h3M4 19.5h3m2 0h1m3 0h1m1 0h2m3 0h1m1 0h1m3 0h1m1 0h1m1 0h2M4 20.5h1m1 0h3m1 0h4m1 0h2m2 0h4m4 0h1m1 0h3M4 21.5h2m2 0h1m4 0h6m1 0h1m3 0h2m2 0h1m1 0h2M4 22.5h2m2 0h1m1 0h1m2 0h1m2 0h1m2 0h5m1 0h6m1 0h1M4 23.5h1m1 0h4m3 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h2M4 24.5h1m4 0h2m2 0h1m1 0h1m2 0h2m4 0h5M12 25.5h1m1 0h1m3 0h1m2 0h1m2 0h1m3 0h2m1 0h2M4 26.5h7m2 0h1m1 0h1m3 0h1m2 0h3m1 0h1m1 0h1M4 27.5h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m3 0h2m2 0h1M4 28.5h1m1 0h3m1 0h1m3 0h7m2 0h10M4 29.5h1m1 0h3m1 0h1m3 0h1m3 0h5m2 0h1m1 0h4m1 0h1M4 30.5h1m1 0h3m1 0h1m3 0h3m2 0h5m1 0h5m1 0h1M4 31.5h1m5 0h1m3 0h1m4 0h2m2 0h1m1 0h3m1 0h2m1 0h1M4 32.5h7m1 0h1m1 0h1m1 0h1m2 0h1m10 0h1"/></svg>
+              </div>
+            </div>
+
+            <div class="address-field" role="group" aria-labelledby="address-label-trx">
+              <span class="field-label" id="address-label-trx">Wallet address</span>
+              <code class="address" id="address-trx" tabindex="0">TSaSP8LMkP3nEHQe4cDazEGE1R1XkCdDQJ</code>
+            </div>
+
+            <button class="copy-btn" type="button" data-copy="TSaSP8LMkP3nEHQe4cDazEGE1R1XkCdDQJ" data-coin="TRON (TRX)" aria-label="Copy Address: TRON (TRX)">
+              <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M15 9V6.9A1.9 1.9 0 0 0 13.1 5H6.9A1.9 1.9 0 0 0 5 6.9v6.2A1.9 1.9 0 0 0 6.9 15H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="copy-label">Copy Address</span>
+            </button>
+          </article>
+
+          <article class="coin-card card--sol" id="card-sol" aria-labelledby="title-sol">
+            <div class="coin-head">
+              <span class="coin-icon coin-icon--sol" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><defs><linearGradient id="sol-mark-gradient" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#B37CFF"/><stop offset="1" stop-color="#19F7A6"/></linearGradient></defs><path d="M6.6 4.7h11.8c.6 0 .8.7.4 1.1l-2.3 2.4a1.6 1.6 0 0 1-1.1.5H3.6c-.6 0-.8-.7-.4-1.1l2.3-2.4c.3-.3.7-.5 1.1-.5Zm11.2 5.7c.4.1.5.7.1 1l-2.3 2.4c-.3.3-.7.5-1.1.5H3.6c-.6 0-.8-.7-.4-1.1l2.3-2.4c.3-.3.7-.5 1.1-.5h11.2v.1Zm-11.2 5.6h11.8c.6 0 .8.7.4 1.1l-2.3 2.4c-.3.3-.7.5-1.1.5H3.6c-.6 0-.8-.7-.4-1.1l2.3-2.4c.3-.3.7-.5 1.1-.5Z" fill="url(#sol-mark-gradient)"/></svg></span>
+              <div class="coin-name">
+                <h3 id="title-sol">Solana <span class="ticker">SOL</span></h3>
+                <span class="asset-tag">Native coin</span>
+              </div>
+            </div>
+
+            <div class="network-row">
+              <span class="network-label">Network</span>
+              <span class="network-value"><span class="network-dot" aria-hidden="true"></span>Solana</span>
+            </div>
+
+            <div class="qr-wrap">
+              <div class="qr-frame" role="img" aria-label="QR code for the Solana (SOL) address on Solana">
+                <svg class="qr-svg" aria-hidden="true" focusable="false" width="320" height="320" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h41v41H0z"/><path stroke="#06101F" d="M4 4.5h7m4 0h2m2 0h1m2 0h2m3 0h1m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h3m1 0h2m2 0h3m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m5 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m6 0h1m8 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h2m2 0h1m1 0h3m1 0h1m1 0h1m3 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h2m5 0h1m4 0h1M4 12.5h1m5 0h1m1 0h2m2 0h5m3 0h1m1 0h1m2 0h2m2 0h3M7 13.5h2m2 0h3m4 0h2m3 0h2m2 0h3m1 0h5M4 14.5h1m1 0h2m2 0h1m2 0h4m2 0h1m2 0h1m1 0h2m3 0h3m2 0h1M5 15.5h4m3 0h1m2 0h1m2 0h3m5 0h1m1 0h1m1 0h2m1 0h2M5 16.5h1m1 0h2m1 0h3m3 0h11m3 0h3m1 0h2M4 17.5h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h3m3 0h2M5 18.5h1m2 0h3m3 0h1m1 0h1m4 0h1m1 0h1m2 0h1m3 0h2m2 0h1M4 19.5h1m1 0h3m2 0h3m4 0h2m3 0h1m2 0h1m1 0h1m1 0h7M5 20.5h1m3 0h7m1 0h2m4 0h4m1 0h1m2 0h1m1 0h1M5 21.5h2m1 0h2m1 0h8m1 0h8m1 0h3m1 0h4M4 22.5h2m4 0h1m1 0h1m3 0h5m2 0h2m2 0h1m2 0h1m1 0h1m3 0h1M5 23.5h2m2 0h1m4 0h1m2 0h1m2 0h3m2 0h1m1 0h2m1 0h1m2 0h4M4 24.5h2m1 0h1m2 0h1m4 0h1m1 0h4m2 0h5m1 0h1m2 0h1m3 0h1M4 25.5h1m4 0h1m1 0h1m1 0h4m3 0h3m1 0h4m3 0h5M4 26.5h1m3 0h1m1 0h2m3 0h2m1 0h3m3 0h2m2 0h1m1 0h1m1 0h3M4 27.5h1m2 0h1m3 0h3m1 0h1m1 0h1m9 0h3m1 0h1m1 0h2M4 28.5h3m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h2m3 0h6M12 29.5h4m1 0h3m4 0h1m3 0h1m3 0h1m3 0h1M4 30.5h7m2 0h1m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1M4 31.5h1m5 0h1m4 0h4m1 0h1m2 0h1m3 0h2m3 0h5M4 32.5h1m1 0h3m1 0h1m3 0h2m1 0h2m3 0h1m2 0h1m2 0h5m2 0h2M4 33.5h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h3m2 0h4m1 0h1M4 34.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2M4 35.5h1m5 0h1m2 0h2m3 0h3m1 0h3m5 0h5M4 36.5h7m1 0h3m1 0h2m2 0h2m1 0h2m1 0h4m2 0h4"/></svg>
+              </div>
+            </div>
+
+            <div class="address-field" role="group" aria-labelledby="address-label-sol">
+              <span class="field-label" id="address-label-sol">Wallet address</span>
+              <code class="address" id="address-sol" tabindex="0">14Wko1Dx95Ki4TvXbwHq5JWMXx4FyTmkx8ufWtNvijqW</code>
+            </div>
+
+            <button class="copy-btn" type="button" data-copy="14Wko1Dx95Ki4TvXbwHq5JWMXx4FyTmkx8ufWtNvijqW" data-coin="Solana (SOL)" aria-label="Copy Address: Solana (SOL)">
+              <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M15 9V6.9A1.9 1.9 0 0 0 13.1 5H6.9A1.9 1.9 0 0 0 5 6.9v6.2A1.9 1.9 0 0 0 6.9 15H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="copy-label">Copy Address</span>
+            </button>
+          </article>
+        </div>
+
+        <p class="page-note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.2c0 4.3 2.8 7.6 7 9.8 4.2-2.2 7-5.5 7-9.8V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span>Native coins only. Each QR code and address belongs to one specific coin and network.</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Support A.avalli</span>
+      </div>
+      <p class="footer-copy">Direct crypto support. This page is fully self-contained, makes no network requests, and uses no cookies, accounts, or tracking.<br>&copy; 2026 A.avalli</p>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    (function () {
+      var status = document.getElementById("copy-status");
+      var buttons = document.querySelectorAll(".copy-btn");
+      var timers = new WeakMap();
+
+      function announce(message) {
+        status.textContent = "";
+        window.setTimeout(function () { status.textContent = message; }, 40);
+      }
+
+      function legacyCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.setAttribute("aria-hidden", "true");
+        area.style.position = "fixed";
+        area.style.top = "0";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        area.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (error) {
+            return legacyCopy(text);
+          }
+        }
+        return legacyCopy(text);
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", async function () {
+          var text = button.dataset.copy || "";
+          var coin = button.dataset.coin || "Wallet";
+          var label = button.querySelector(".copy-label");
+          var existing = timers.get(button);
+          if (existing) window.clearTimeout(existing);
+
+          function setLabel(text) {
+            label.textContent = text;
+            button.setAttribute("aria-label", text + ": " + coin);
+          }
+
+          var ok = await copyText(text);
+          if (ok) {
+            button.classList.remove("copy-failed");
+            button.classList.add("is-copied");
+            setLabel("Copied");
+            announce(coin + " address copied to clipboard.");
+            timers.set(button, window.setTimeout(function () {
+              button.classList.remove("is-copied");
+              setLabel("Copy Address");
+            }, 2400));
+          } else {
+            button.classList.remove("is-copied");
+            button.classList.add("copy-failed");
+            setLabel("Copy failed");
+            announce("Copy failed. Select the address manually.");
+            timers.set(button, window.setTimeout(function () {
+              button.classList.remove("copy-failed");
+              setLabel("Copy Address");
+            }, 2400));
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
